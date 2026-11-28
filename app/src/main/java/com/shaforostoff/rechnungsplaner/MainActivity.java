@@ -87,6 +87,26 @@ public class MainActivity extends BaseActivity implements MonthCalendarView.List
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         selectedDate = Dates.today();
+        if (savedInstanceState != null) {
+            String saved = savedInstanceState.getString(STATE_DATE);
+            if (Dates.isValid(saved)) calendar.select(saved);
+            // The shown month can differ from the selected day's after paging.
+            int y = savedInstanceState.getInt(STATE_YEAR, 0);
+            int m = savedInstanceState.getInt(STATE_MONTH, 0);
+            if (y > 0 && m >= 1 && m <= 12) calendar.showMonth(y, m);
+        }
+    }
+
+    private static final String STATE_DATE = "date";
+    private static final String STATE_YEAR = "year";
+    private static final String STATE_MONTH = "month";
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString(STATE_DATE, selectedDate);
+        out.putInt(STATE_YEAR, calendar.getYear());
+        out.putInt(STATE_MONTH, calendar.getMonth());
     }
 
     @Override

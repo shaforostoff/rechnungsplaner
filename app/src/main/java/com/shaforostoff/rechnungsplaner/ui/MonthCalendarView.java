@@ -11,6 +11,7 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.GestureDetector;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
@@ -141,6 +142,8 @@ public class MonthCalendarView extends View {
 
     public MonthCalendarView(Context context, AttributeSet attrs) {
         super(context, attrs);
+
+        setFocusable(true); // keyboard users reach the grid with Tab
 
         float density = getResources().getDisplayMetrics().density;
         // Through the palette rather than as literals, so the grid turns over with everything
@@ -356,6 +359,41 @@ public class MonthCalendarView extends View {
             handled = true;
         }
         return handled || super.onTouchEvent(event);
+    }
+
+    /** Mouse wheel / trackpad two-finger scroll pages the month. */
+    @Override
+    public boolean onGenericMotionEvent(MotionEvent event) {
+        if (event.getAction() == MotionEvent.ACTION_SCROLL) {
+            float v = event.getAxisValue(MotionEvent.AXIS_VSCROLL);
+            if (v != 0f) {
+                shiftMonth(v < 0f ? 1 : -1);
+                return true;
+            }
+        }
+        return super.onGenericMotionEvent(event);
+    }
+
+    /** Arrows move the selected day, Page Up/Down the month. */
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        switch (keyCode) {
+            case KeyEvent.KEYCODE_DPAD_LEFT: select(Dates.plusDays(selectedDate, -1)); return true;
+            case KeyEvent.KEYCODE_DPAD_RIGHT: select(Dates.plusDays(selectedDate, 1)); return true;
+            case KeyEvent.KEYCODE_DPAD_UP: select(Dates.plusDays(selectedDate, -7)); return true;
+            case KeyEvent.KEYCODE_DPAD_DOWN: select(Dates.plusDays(selectedDate, 7)); return true;
+            case KeyEvent.KEYCODE_PAGE_UP: shiftMonth(-1); return true;
+            case KeyEvent.KEYCODE_PAGE_DOWN: shiftMonth(1); return true;
+            default: return super.onKeyDown(keyCode, event);
+        }
+    }
+
+    /** Selects the same day number (clamped) in the month {@code delta} away from the shown one. */
+    private void shiftMonth(int delta) {
+        int index = year * 12 + (month - 1) + delta;
+        int y = Math.floorDiv(index, 12);
+        int m = Math.floorMod(index, 12) + 1;
+        select(Dates.iso(y, m, Math.min(selectedDay, Dates.daysInMonth(y, m))));
     }
 
     @Override
