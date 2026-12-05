@@ -320,19 +320,24 @@ public class GigEditActivity extends BaseActivity {
                     }
                 });
             }
-            f.secondaryButton(R.string.action_delete, new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Ui.confirm(GigEditActivity.this, R.string.confirm_delete_gig, new Runnable() {
-                        @Override
-                        public void run() {
-                            new CalendarMirror(GigEditActivity.this).delete(gig);
-                            gigs.delete(gig.id);
-                            finish();
-                        }
-                    });
-                }
-            });
+            // A billed gig is what "Recreate" rebuilds its invoice from; deleting it would make
+            // the next correction silently drop its line. Deleting the invoice frees it first.
+            if (!gig.isInvoiced()) {
+                f.secondaryButton(R.string.action_delete, new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        Ui.confirm(GigEditActivity.this, R.string.confirm_delete_gig,
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        new CalendarMirror(GigEditActivity.this).delete(gig);
+                                        gigs.delete(gig.id);
+                                        finish();
+                                    }
+                                });
+                    }
+                });
+            }
         }
     }
 
