@@ -285,13 +285,10 @@ public class InvoiceActivity extends BaseActivity {
         for (int i = 0; i < selectableGigs.size(); i++) {
             if (selected.get(i).booleanValue()) chosen.add(selectableGigs.get(i));
         }
-        // Correcting in place keeps the original issue date: it is the same document, and moving
-        // the date would move the payment deadline with it. A replacement under a new number is a
-        // new document and is dated today, which restarts the payment period -- as it should,
-        // since this is the bill the customer will actually pay against.
-        boolean inPlace = replacing != null && !withNewNumber;
-        invoice = InvoiceBuilder.build(issuer, customer, chosen,
-                inPlace ? replacing.issueDate : Dates.today(), serviceNames());
+        // Dated today either way: an in-place correction is only offered for an invoice not yet
+        // sent, so the rebuilt document is the one the customer first receives, and its payment
+        // period should start now.
+        invoice = InvoiceBuilder.build(issuer, customer, chosen, Dates.today(), serviceNames());
         if (replacing == null) {
             invoice.number = draftNumber();
         } else if (withNewNumber) {
