@@ -21,7 +21,7 @@ specifically so they can be tested on the JVM. The `ui` package cannot be, but i
 | Contacts archive | Round-trip, plus reading a contact straight from the lexoffice API shape |
 | Fee fields | Both decimal separators, grouping, junk and overflow; and that what a field shows reads back as the same cents |
 | Gig status | A past date starts as executed, including across a year boundary |
-| Invoice corrections | Redoing an issued invoice keeps its number, row and issue date while recomputing fees, snapshots and periods |
+| Invoice corrections | Redoing an issued invoice keeps its number and row while recomputing fees, snapshots, periods and the issue and due dates |
 | Superseding invoices | A replacement takes a new number and today's date, records what it replaces, and states it in the document language |
 | BG-3 placement | The preceding-invoice reference sits where each syntax requires -- before the parties in UBL, after the totals in CII -- and is absent entirely when there is nothing to reference |
 | Invoice table columns | Each column has its own width of clearance, so no header prints over the one before it |

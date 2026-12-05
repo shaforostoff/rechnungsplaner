@@ -93,17 +93,18 @@ public class InvoiceCorrectionTest {
     }
 
     @Test
-    public void theOriginalIssueDateSurvivesSoTheDeadlineDoesNotMove() {
-        // The address correction case: the invoice was written weeks ago and is being reissued
-        // today. Rebuilding it with today's date would quietly grant the club another 60 days.
+    public void theCorrectionIsDatedWhenRebuiltSoTheDeadlineStartsThen() {
+        // An in-place correction is only offered for an invoice not yet sent, so the rebuilt
+        // document is the first the customer sees: the screen rebuilds it dated today, and taking
+        // the original's identity must not drag the old dates back in.
         Invoice original = asIssued();
         Invoice corrected = InvoiceBuilder.build(issuerBeforeMoving(), club(),
-                Arrays.<Gig>asList(gig(35000L)), original.issueDate);
+                Arrays.<Gig>asList(gig(35000L)), "2026-09-20");
         corrected.takeIdentityFrom(original);
 
-        assertEquals("2026-09-05", corrected.issueDate);
-        assertEquals(original.dueDate, corrected.dueDate);
-        assertEquals("2026-11-04", corrected.dueDate);
+        assertEquals(original.number, corrected.number);
+        assertEquals("2026-09-20", corrected.issueDate);
+        assertEquals("2026-11-19", corrected.dueDate);
     }
 
     @Test

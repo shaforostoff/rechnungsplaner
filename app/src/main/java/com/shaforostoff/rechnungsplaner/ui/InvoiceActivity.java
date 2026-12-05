@@ -203,8 +203,8 @@ public class InvoiceActivity extends BaseActivity {
      * <p>Everything is recomputed from current data -- the gigs' fees, the customer's details, the
      * issuer's address -- because that is the whole point: the reasons to redo an invoice are all
      * "something was wrong or stale when it was first written". What is deliberately <em>not</em>
-     * recomputed is the invoice's identity: the number, the issue date and therefore the document
-     * this is a correction of.
+     * recomputed is the invoice's identity: the number and therefore the document this is a
+     * correction of. The issue date is today's, as {@link #rebuildInvoice} explains.
      *
      * @return false when the invoice's gigs have gone, leaving nothing to rebuild from
      */
