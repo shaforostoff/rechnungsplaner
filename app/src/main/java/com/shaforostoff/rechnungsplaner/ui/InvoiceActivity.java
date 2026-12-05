@@ -723,6 +723,15 @@ public class InvoiceActivity extends BaseActivity {
             invoices.issue(invoice, settings.getInvoiceNumberPattern(), gigIds);
         }
 
+        // The row is committed, so the screen is issued from here on even if the files fail
+        // below: otherwise a second tap would issue a duplicate under the next number. A failed
+        // write is retried through "Recreate".
+        issued = true;
+        replacing = null;
+        withNewNumber = false;
+        numberOverride = null;
+        setScreenTitle(invoice.number);
+
         try {
             // Only an in-place correction replaces files. A superseding invoice has its own id and
             // its own directory, and the document it replaces stays in the archive: it was sent,
@@ -730,12 +739,6 @@ public class InvoiceActivity extends BaseActivity {
             InvoiceWriter.Result result = new InvoiceWriter(this)
                     .write(issuer, customer, invoice, format, inPlace);
             lastFiles = result.files;
-            issued = true;
-            replacing = null;
-            withNewNumber = false;
-            numberOverride = null;
-            setScreenTitle(invoice.number);
-            render();
             Ui.toast(this, superseded != null
                     ? getString(R.string.invoice_supersedes, invoice.number, superseded)
                     : getString(inPlace ? R.string.invoice_recreated : R.string.invoice_created,
@@ -746,6 +749,7 @@ public class InvoiceActivity extends BaseActivity {
         } catch (IOException e) {
             Ui.toast(this, getString(R.string.import_failed, String.valueOf(e.getMessage())));
         }
+        render();
     }
 
     private List<File> filesToShare() {
