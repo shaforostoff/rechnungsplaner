@@ -773,7 +773,9 @@ public class InvoiceActivity extends BaseActivity {
             startActivity(Sharing.share(this, files,
                     customer == null ? null : customer.email,
                     mailWording(customer == null ? null : customer.shareSubject,
-                            settings.getMailSubject(), R.string.mail_subject),
+                            settings.getMailSubject(), invoice.spansSeveralDays()
+                                    // "am 03.10.2026 – 19.12.2026" misreads; one day keeps "am".
+                                    ? R.string.mail_subject_period : R.string.mail_subject),
                     mailWording(customer == null ? null : customer.shareMessage,
                             settings.getMailBody(), R.string.mail_body),
                     getString(R.string.action_share)));
@@ -797,8 +799,7 @@ public class InvoiceActivity extends BaseActivity {
         return new PatternFormatter()
                 .put(PatternFormatter.INVOICE_NO, invoice.number)
                 .put(PatternFormatter.SERVICE, workBilled())
-                .put(PatternFormatter.GIG_DATE,
-                        Dates.forLanguage(invoice.serviceDate(), invoice.language))
+                .put(PatternFormatter.GIG_DATE, invoice.serviceDates(invoice.language))
                 .put(PatternFormatter.ISSUER_NAME, issuer.name)
                 .put(PatternFormatter.CUSTOMER_NAME, customer == null ? "" : customer.displayName())
                 .put(PatternFormatter.PLACE, customer == null ? "" : customer.placeName)

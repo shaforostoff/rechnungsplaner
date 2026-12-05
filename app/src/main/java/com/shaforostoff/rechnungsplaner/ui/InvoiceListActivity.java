@@ -363,17 +363,7 @@ public class InvoiceListActivity extends BaseActivity {
      * nobody anything. A period spanning several days shows both ends, as on the PDF.
      */
     private String gigDate(Invoice invoice) {
-        String language = language();
-        String start = invoice.serviceDate();
-        if (start == null) return "";
-        // Collapse a period that begins and ends on the same day -- two gigs on one night make
-        // one, and "05.09.2026 – 05.09.2026" reads as a mistake.
-        boolean span = invoice.deliveryDate == null && Dates.isValid(invoice.periodEnd)
-                && !invoice.periodEnd.equals(start);
-        return span
-                ? Dates.forLanguage(start, language) + " – "
-                        + Dates.forLanguage(invoice.periodEnd, language)
-                : Dates.forLanguage(start, language);
+        return invoice.serviceDates(language());
     }
 
     /**

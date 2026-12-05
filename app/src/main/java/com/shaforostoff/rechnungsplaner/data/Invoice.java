@@ -123,6 +123,31 @@ public class Invoice {
     }
 
     /**
+     * True when the work runs over more than one day. A period that begins and ends on the same
+     * day does not count -- two gigs on one night make one, and "05.09.2026 – 05.09.2026" reads
+     * as a mistake.
+     */
+    public boolean spansSeveralDays() {
+        String start = serviceDate();
+        return start != null && !Dates.isValid(deliveryDate) && Dates.isValid(periodEnd)
+                && !periodEnd.equals(start);
+    }
+
+    /**
+     * {@link #serviceDate()} written out for a reader, with both ends when the work
+     * {@link #spansSeveralDays() spans several days}, as on the PDF.
+     *
+     * @return the formatted date or range, or "" when no date can be read
+     */
+    public String serviceDates(String language) {
+        String start = serviceDate();
+        if (start == null) return "";
+        return spansSeveralDays()
+                ? Dates.forLanguage(start, language) + " – " + Dates.forLanguage(periodEnd, language)
+                : Dates.forLanguage(start, language);
+    }
+
+    /**
      * Makes this freshly built invoice a correction of {@code original} rather than a new
      * document: same row, same number, same creation time.
      *

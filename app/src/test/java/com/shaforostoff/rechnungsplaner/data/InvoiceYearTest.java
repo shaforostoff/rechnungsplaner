@@ -89,4 +89,20 @@ public class InvoiceYearTest {
         i.deliveryDate = "2025-12-28";
         assertEquals("the money still arrived when it arrived", 2027, i.taxYear());
     }
+
+    @Test
+    public void serviceDatesShowTheWholePeriodForTheShareText() {
+        // The mail subject used to name only the first day, so an invoice extended from two
+        // months to three still read as starting -- and seemingly ending -- where it began.
+        Invoice i = invoice();
+        i.periodStart = "2026-10-03";
+        i.periodEnd = "2026-12-19";
+        assertEquals("03.10.2026 – 19.12.2026", i.serviceDates("de"));
+
+        i.periodEnd = "2026-10-03";
+        assertEquals("03.10.2026", i.serviceDates("de"));
+
+        i.deliveryDate = "2026-11-14";
+        assertEquals("14.11.2026", i.serviceDates("de"));
+    }
 }
