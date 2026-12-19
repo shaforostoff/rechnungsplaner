@@ -55,7 +55,7 @@
     <string name="label_place_informal">Sala (informal)</string>
     <string name="label_city">Ciudad</string>
     <string name="label_fee">Caché (neto)</string>
-    <string name="label_travel">Gastos de viaje (neto)</string>
+    <string name="label_travel">Gastos de viaje (sin IVA)</string>
     <string name="label_tax_mode">IVA</string>
     <string name="label_notes">Notas</string>
     <string name="label_status">Estado</string>

@@ -55,7 +55,7 @@
     <string name="label_place_informal">Location (informell)</string>
     <string name="label_city">Stadt</string>
     <string name="label_fee">Gage (netto)</string>
-    <string name="label_travel">Reisekosten (netto)</string>
+    <string name="label_travel">Reisekosten (ohne USt.)</string>
     <string name="label_tax_mode">Umsatzsteuer</string>
     <string name="label_notes">Notizen</string>
     <string name="label_status">Status</string>

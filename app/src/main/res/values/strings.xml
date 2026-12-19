@@ -60,7 +60,7 @@
     <string name="label_place_informal">Venue (informal)</string>
     <string name="label_city">City</string>
     <string name="label_fee">Fee (net)</string>
-    <string name="label_travel">Travel costs (net)</string>
+    <string name="label_travel">Travel costs (excl. VAT)</string>
     <string name="label_tax_mode">VAT</string>
     <string name="label_notes">Notes</string>
     <string name="label_status">Status</string>
